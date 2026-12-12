@@ -300,7 +300,7 @@ clone_and_modify_nmconnection() {
 
     use_ipv4_or_ipv6 "$_dev" "$_uuid"
 
-    nmcli connection modify --temporary uuid "$_uuid" connection.wait-device-timeout 60000 &> >(ddebug)
+    nmcli connection modify --temporary uuid "$_uuid" connection.wait-device-timeout 300000 &> >(ddebug)
     # For physical NIC i.e. non-user created NIC, ask NM to match a
     # connection profile based on MAC address
     _match_nmconnection_by_mac "$_uuid" "$_dev"
