@@ -16,6 +16,7 @@ switch_case_indent = false
 function_next_line = true
 binary_next_line   = false
 space_redirects    = true
+simplify = true
 
 [{kdump-lib-initramfs.sh,kdump-logger.sh}]
 shell_variant = posix
