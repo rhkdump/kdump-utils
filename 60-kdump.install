@@ -32,9 +32,17 @@ case "$COMMAND" in
         # and managed by kdump service
         ;;
     remove)
-        if [[ -n "$KERNEL_INSTALL_BOOT_ENTRY_TYPE" ]] && [[ -d "/usr/lib/modules/$KERNEL_VERSION/kernel" ]]; then
+        # Keep the kdump initrd while the other entry type (type1: kernel-core,
+        # type2: UKI) of this version is installed. Don't rely on files of
+        # kernel-modules-core, rpm may erase it after the last entry.
+        case "$KERNEL_INSTALL_BOOT_ENTRY_TYPE" in
+            type1) other_entry="/usr/lib/modules/$KERNEL_VERSION/*.efi" ;;
+            type2) other_entry="/usr/lib/modules/$KERNEL_VERSION/vmlinuz" ;;
+            *) other_entry="" ;;
+        esac
+        if [[ -n "$other_entry" ]] && compgen -G "$other_entry" > /dev/null; then
             [[ "${KERNEL_INSTALL_VERBOSE:-0}" -gt 0 ]] && \
-                echo "Multiple entry types may exist, not removing kdump initrd."
+                echo "Another entry type exists, not removing kdump initrd."
             exit 0
         fi
         [[ -n "$KDUMP_INITRD" ]] || exit 0
