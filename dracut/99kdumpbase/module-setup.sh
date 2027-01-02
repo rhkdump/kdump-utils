@@ -140,7 +140,7 @@ cal_netmask_by_prefix() {
     fi
 
     if [[ $_prefix -lt 0 || $_prefix -gt 128 ]] \
-        || ( ((!_ipv6)) && [[ $_prefix -gt 32 ]]); then
+        || ( ((! _ipv6)) && [[ $_prefix -gt 32 ]]); then
         derror "Bad prefix:$_prefix for calculating netmask"
         exit 1
     fi
@@ -197,7 +197,7 @@ cal_netmask_by_prefix() {
         _third_part=$(repeatedly_join_str "$_count" "0" "$_seperator")
     fi
 
-    if [[ -z $_res ]] && ((!_ipv6)); then
+    if [[ -z $_res ]] && ((! _ipv6)); then
         echo -n "${_third_part}"
     else
         echo -n "${_res}${_seperator}${_third_part}"
